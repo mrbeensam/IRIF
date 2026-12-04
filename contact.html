@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Collaborate | IRIF</title>
+  <meta name="description" content="Contact the Indian Robotics &amp; Innovation Foundation about collaborations, sponsorships, championships, or bringing robotics to your institution." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/img/irif-mark.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="hero-bg"></div>
+      <div class="container">
+        <div class="crumbs"><a href="index.html">Home</a> / Contact IRIF</div>
+        <h1>Let's build <span class="serif">something</span> together.</h1>
+        <p class="lede">Whether you're a school, a college, a technology company or a brand, we'd love to hear from you.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="container">
+        <div class="grid g-4">
+          <a class="card reveal" href="sponsors.html#enquire"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></div><h4>Become a Sponsor</h4><p>Championship, CSR, media &amp; brand partnerships.</p></a>
+          <a class="card reveal" href="#collaborate"><div class="icon sapphire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/></svg></div><h4>Collaborate with IRIF</h4><p>Technology and institutional collaborations.</p></a>
+          <a class="card reveal" href="championships.html#register"><div class="icon ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg></div><h4>Register for the Championship</h4><p>School and college team registration.</p></a>
+          <a class="card reveal" href="#collaborate"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6-9 6z"/><path d="M7 12.5V17c3 2 7 2 10 0v-4.5"/></svg></div><h4>Bring Robotics to Your Institution</h4><p>Workshops, seminars and robotics labs.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-paper2" id="collaborate">
+      <div class="container split top">
+        <div class="reveal">
+          <span class="eyebrow">Contact / collaborate</span>
+          <h2>Send us a <span class="serif accent">message.</span></h2>
+          <p class="muted mt-2" style="font-size:1.08rem">Fill in the form and the right person on our team will get back to you.</p>
+
+          <div class="meta-list mt-3">
+            <!-- Replace with real contact details -->
+            <div><span>Email</span><b><a href="mailto:info@irif.org">info@irif.org</a></b></div>
+            <div><span>Phone</span><b>+91 00000 00000</b></div>
+            <div><span>Location</span><b>India</b></div>
+            <div><span>Partnerships</span><b><a href="sponsors.html#enquire">Sponsorship enquiry ↗</a></b></div>
+          </div>
+          <div class="notice mt-2"><span>✏️</span><span><b>Placeholder details:</b> swap in IRIF's real email, phone and address.</span></div>
+        </div>
+
+        <div class="panel reveal">
+          <form class="form" data-demo>
+            <div class="field">
+              <label>I am a… <span class="req">*</span></label>
+              <div class="chips">
+                <label><input type="radio" name="who" required /><span>School</span></label>
+                <label><input type="radio" name="who" /><span>College</span></label>
+                <label><input type="radio" name="who" /><span>Student</span></label>
+                <label><input type="radio" name="who" /><span>Educator</span></label>
+                <label><input type="radio" name="who" /><span>Company / Brand</span></label>
+                <label><input type="radio" name="who" /><span>Media</span></label>
+                <label><input type="radio" name="who" /><span>Other</span></label>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>Full name <span class="req">*</span></label><input type="text" required /></div>
+              <div class="field"><label>Organisation / institution</label><input type="text" /></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>Email <span class="req">*</span></label><input type="email" required /></div>
+              <div class="field"><label>Phone</label><input type="tel" /></div>
+            </div>
+            <div class="field">
+              <label>Topic <span class="req">*</span></label>
+              <select required>
+                <option value="">Select…</option>
+                <option>Collaborate with IRIF</option>
+                <option>Bring robotics to my institution</option>
+                <option>Workshop / seminar request</option>
+                <option>Robotics lab initiative</option>
+                <option>Championship query</option>
+                <option>Sponsorship / brand partnership</option>
+                <option>Media enquiry</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label>Message <span class="req">*</span></label><textarea required></textarea></div>
+            <button class="btn btn-primary" type="submit">Send message <span class="arrow">↗</span></button>
+            <p class="form-success">Thanks for reaching out! We'll get back to you soon.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

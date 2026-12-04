@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRIF | Indian Robotics &amp; Innovation Foundation</title>
+  <meta name="description" content="IRIF is building a national and international platform for robotics education, online robotics championships, student innovation and brand collaboration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/img/irif-mark.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- ================= INTRO: VIDEO → LOGO REVEAL ================= -->
+    <section class="intro" aria-label="Indian Robotics &amp; Innovation Foundation">
+      <div class="intro-media" aria-hidden="true">
+        <video class="hero-video intro-video" autoplay muted loop playsinline preload="auto" poster="assets/video/robot-poster.jpg">
+          <source src="assets/video/robot.mp4" type="video/mp4" />
+        </video>
+        <div class="intro-shade"></div>
+        <div class="intro-dim"></div>
+      </div>
+      <span class="hud-corner tl"></span><span class="hud-corner tr"></span><span class="hud-corner bl"></span><span class="hud-corner br"></span>
+      <span class="hud-label hl-tl">IRIF · RX-01</span>
+      <span class="hud-label hl-tr"><i class="led"></i>LIVE</span>
+
+      <div class="intro-reveal">
+        <img class="intro-mark" src="assets/img/irif-mark.png" alt="IRIF" />
+        <h1 class="intro-name">Indian Robotics <span>&amp;</span> Innovation Foundation</h1>
+        <p class="intro-tag">Hands-on learning <i>/</i> Practical engineering</p>
+      </div>
+
+    </section>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <a class="hero-badge" href="championships.html#upcoming">
+            <span class="pill">New</span>
+            <span class="live-dot"></span>
+            Online Robotics Championship, registrations opening soon →
+          </a>
+          <p class="hero-kicker">Hands-on learning <span>/</span> Practical engineering</p>
+          <h2 class="hero-title">Learn by building. <span class="serif">Grow</span> through innovation.</h2>
+          <p class="hero-lede">
+            Explore robotics, electronics, coding, automation and emerging technologies through practical projects. Quarterly championships are open to schools and colleges across India and beyond.
+          </p>
+          <div class="level-row">
+            <span class="level-label">Project levels</span>
+            <a class="level" href="programs.html#projects">Beginner</a>
+            <a class="level" href="programs.html#projects">Intermediate</a>
+            <a class="level" href="programs.html#projects">Advanced</a>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-accent" href="championships.html#register">Register for the Championship <span class="arrow">↗</span></a>
+            <a class="btn btn-ghost" href="sponsors.html">Become a Sponsor</a>
+          </div>
+          <div class="collab-line">
+            <span>In collaboration with</span>
+            <img src="assets/img/cipl-logo.png" alt="CIPL, Chougle Innovations Private Limited" />
+            <b>CIPL</b>
+          </div>
+        </div>
+
+        <div class="robot-hud" aria-hidden="true">
+          <span class="hud-corner tl"></span><span class="hud-corner tr"></span><span class="hud-corner bl"></span><span class="hud-corner br"></span>
+          <span class="hud-label hl-tl">IRIF · RX-02</span>
+          <span class="hud-label hl-tr"><i class="led"></i>SYS ONLINE</span>
+          <span class="hud-label hl-bl">AXIS 01–03 · ACTIVE</span>
+          <span class="hud-label hl-br">SEASON 01 · LOADING</span>
+          <span class="hud-scan"></span>
+          <svg class="robot-arm" viewBox="0 0 400 400" fill="none">
+            <defs>
+              <pattern id="hudgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern>
+            </defs>
+            <rect width="400" height="400" fill="url(#hudgrid)"/>
+            <circle cx="200" cy="200" r="150" stroke="rgba(255,106,19,0.18)" stroke-dasharray="4 8"/>
+            <circle cx="200" cy="200" r="110" stroke="rgba(255,255,255,0.06)"/>
+            <path d="M40 364H360" stroke="rgba(255,255,255,0.15)"/>
+            <rect x="130" y="338" width="140" height="26" rx="4" fill="#17191d" stroke="#ff6a13" stroke-width="2.5"/>
+            <rect x="168" y="306" width="64" height="34" rx="4" fill="#1d2025" stroke="#ff6a13" stroke-width="2.5"/>
+            <circle cx="150" cy="351" r="3" fill="#a3e635"/><circle cx="250" cy="351" r="3" fill="#ff6a13"/>
+            <g class="j1">
+              <rect x="185" y="168" width="30" height="134" rx="10" fill="#1d2025" stroke="#ff6a13" stroke-width="2.5"/>
+              <path d="M193 190V280" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-dasharray="3 6"/>
+              <circle cx="200" cy="300" r="22" fill="#111317" stroke="#ff6a13" stroke-width="2.5"/>
+              <circle cx="200" cy="300" r="7" fill="#a3e635"/>
+              <g class="j2">
+                <rect x="200" y="157" width="112" height="26" rx="10" fill="#1d2025" stroke="#ff6a13" stroke-width="2.5"/>
+                <path d="M222 165H292" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-dasharray="3 6"/>
+                <circle cx="200" cy="170" r="18" fill="#111317" stroke="#ff6a13" stroke-width="2.5"/>
+                <circle cx="200" cy="170" r="6" fill="#a3e635"/>
+                <g class="j3">
+                  <rect x="318" y="157" width="16" height="26" rx="3" fill="#1d2025" stroke="#ff6a13" stroke-width="2.5"/>
+                  <path class="f1" d="M333 160L356 150L360 157L338 167Z" fill="#111317" stroke="#ff6a13" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path class="f2" d="M333 180L356 190L360 183L338 173Z" fill="#111317" stroke="#ff6a13" stroke-width="2.2" stroke-linejoin="round"/>
+                  <circle cx="312" cy="170" r="13" fill="#111317" stroke="#ff6a13" stroke-width="2.5"/>
+                  <circle cx="312" cy="170" r="4" fill="#ff6a13"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUICK FIND ================= -->
+    <section class="quick-find" aria-label="Quick links">
+      <div class="container">
+        <div class="qf-head">
+          <h2>What are you looking for?</h2>
+          <p class="muted">Jump straight to the right place.</p>
+        </div>
+        <div class="qf-grid">
+          <a class="qf" href="championships.html#register">
+            <span class="qf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></span>
+            <span><b>Register for the Championship</b><small>School &amp; college teams</small></span>
+            <span class="go">↗</span>
+          </a>
+          <a class="qf" href="sponsors.html#enquire">
+            <span class="qf-ic rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></span>
+            <span><b>Become a Sponsor</b><small>Brands, CSR &amp; media partners</small></span>
+            <span class="go">↗</span>
+          </a>
+          <a class="qf" href="programs.html#institutions">
+            <span class="qf-ic sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6-9 6z"/><path d="M7 12.5V17c3 2 7 2 10 0v-4.5"/></svg></span>
+            <span><b>Robotics for Your Institution</b><small>Workshops, seminars &amp; labs</small></span>
+            <span class="go">↗</span>
+          </a>
+          <a class="qf" href="programs.html#events">
+            <span class="qf-ic sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span>
+            <span><b>Upcoming Events</b><small>Championships &amp; workshops</small></span>
+            <span class="go">↗</span>
+          </a>
+          <a class="qf" href="programs.html#projects">
+            <span class="qf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><circle cx="9.5" cy="12" r="1.2"/><circle cx="14.5" cy="12" r="1.2"/><path d="M12 7V4"/></svg></span>
+            <span><b>Robotics Projects</b><small>Beginner to advanced</small></span>
+            <span class="go">↗</span>
+          </a>
+          <a class="qf" href="contact.html">
+            <span class="qf-ic rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg></span>
+            <span><b>Contact IRIF</b><small>Questions &amp; collaborations</small></span>
+            <span class="go">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COLLABORATORS MARQUEE ================= -->
+    <section class="marquee-wrap" aria-label="Collaborations and technology partners">
+      <p class="marquee-label">In collaboration with</p>
+      <div class="marquee">
+        <div class="marquee-track">
+          <span class="marquee-item"><img class="mq-logo" src="assets/img/cipl-logo.png" alt="" />CIPL</span>
+          <span class="marquee-item">XRobots</span>
+          <span class="marquee-item">Y Robots</span>
+          <span class="marquee-item"><img class="mq-logo" src="assets/img/cipl-logo.png" alt="" />CIPL</span>
+          <span class="marquee-item">XRobots</span>
+          <span class="marquee-item">Y Robots</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="flex-between mb-2">
+          <h2 class="reveal" style="max-width:640px">You won't build <span class="serif accent">alone.</span></h2>
+          <p class="muted reveal" style="max-width:420px">A continuous platform where students, institutions and industry come together around real robotics work.</p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><b>4×</b><span>Championships every year</span></div>
+          <div class="stat"><b>3</b><span>Strategic collaborators</span></div>
+          <div class="stat"><b>100%</b><span>Online participation</span></div>
+          <div class="stat"><b>Global</b><span>National &amp; international reach</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROGRAMS ================= -->
+    <section class="section" id="programs" style="padding-top:40px">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">What we do</span>
+          <h2>Three tracks. <span class="serif">One kind of</span> innovator.</h2>
+        </div>
+        <div class="grid g-3">
+          <article class="program-card pc-accent reveal">
+            <span class="badge">Every 3 months</span>
+            <div class="art">
+              <svg viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M70 40h60v30a30 30 0 0 1-60 0z"/><path d="M70 50H50a15 15 0 0 0 20 30M130 50h20a15 15 0 0 1-20 30"/><path d="M100 100v30M78 160h44M85 130h30l5 30H80z"/><circle cx="100" cy="62" r="8"/></svg>
+            </div>
+            <h3>Robotics Championships</h3>
+            <p>Online championships for schools and colleges. Teams register, submit projects and get evaluated, with participants from across India and abroad.</p>
+            <a class="link-arrow" href="championships.html">Explore championships ↗</a>
+          </article>
+          <article class="program-card pc-ink reveal">
+            <span class="badge">On campus</span>
+            <div class="art">
+              <svg viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="55" y="55" width="90" height="90" rx="10"/><rect x="78" y="78" width="44" height="44" rx="4"/><path d="M75 55V35M100 55V35M125 55V35M75 165v-20M100 165v-20M125 165v-20M55 75H35M55 100H35M55 125H35M165 75h-20M165 100h-20M165 125h-20"/></svg>
+            </div>
+            <h3>Seminars &amp; Workshops</h3>
+            <p>Hands-on, project-based sessions covering robotics, electronics, coding and automation, delivered at schools and colleges.</p>
+            <a class="link-arrow" href="programs.html#workshops">View workshops ↗</a>
+          </article>
+          <article class="program-card pc-sapphire reveal">
+            <span class="badge">Beginner → Advanced</span>
+            <div class="art">
+              <svg viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="60" y="60" width="80" height="64" rx="14"/><circle cx="84" cy="90" r="8"/><circle cx="116" cy="90" r="8"/><path d="M88 110h24M100 60V42"/><circle cx="100" cy="36" r="6"/><path d="M60 92H44M140 92h16M78 124v24M122 124v24M70 148h20M110 148h20"/></svg>
+            </div>
+            <h3>Projects &amp; Innovation</h3>
+            <p>Structured builds at beginner, intermediate and advanced levels, student demonstrations, and work in emerging technologies.</p>
+            <a class="link-arrow" href="programs.html#projects">See projects ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHAMPIONSHIP MODEL ================= -->
+    <section class="section dark dark-grid">
+      <div class="container">
+        <div class="split top">
+          <div class="reveal">
+            <span class="eyebrow">IRIF Online Robotics Championship</span>
+            <h2>A season <span class="serif">every quarter.</span> A stage that never closes.</h2>
+          </div>
+          <p class="muted reveal" style="font-size:1.12rem">
+            With a championship every three months, students always have a next goal, institutions get a recurring calendar, and partners get year-round visibility with a national and international audience.
+          </p>
+        </div>
+
+        <div class="steps mt-4 reveal">
+          <div class="step hl"><h4>Register</h4><p>Schools and colleges register online and build their teams.</p></div>
+          <div class="step"><h4>Build</h4><p>Teams design and develop their robotics project.</p></div>
+          <div class="step"><h4>Submit</h4><p>Projects are submitted online by following the guidelines.</p></div>
+          <div class="step"><h4>Evaluate</h4><p>A transparent evaluation by expert reviewers.</p></div>
+          <div class="step"><h4>Celebrate</h4><p>Results, awards, certificates and highlights.</p></div>
+        </div>
+
+        <div class="btn-row mt-4 reveal">
+          <a class="btn btn-accent" href="championships.html#register">Register your team <span class="arrow">↗</span></a>
+          <a class="btn btn-ghost" href="championships.html#rules">Rules &amp; eligibility</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= THE IRIF WAY ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">The IRIF way</span>
+          <h2>More than events. <span class="serif">A platform.</span></h2>
+          <p>IRIF does more than run individual robotics events. We are building a collaborative network that links education, technology, innovation, brands and student opportunity.</p>
+        </div>
+        <div class="grid g-3">
+          <div class="tex-card reveal">
+            <span class="num">01</span>
+            <blockquote>"Learn it by building it. Every session ends with something that moves."</blockquote>
+            <span class="label">Hands-on learning</span>
+          </div>
+          <div class="tex-card accent reveal">
+            <span class="num">02</span>
+            <blockquote>"A stage that returns every three months, so progress never stops."</blockquote>
+            <span class="label">Recurring championships</span>
+          </div>
+          <div class="tex-card sapphire reveal">
+            <span class="num">03</span>
+            <blockquote>"Industry, institutions and brands, all on the same side of the table."</blockquote>
+            <span class="label">Collaborative network</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SPONSORS ================= -->
+    <section class="section bg-paper2">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">Sponsors &amp; brand collaborations</span>
+          <h2>Put your brand where <span class="serif accent">India's next engineers</span> are.</h2>
+          <p class="muted mt-2" style="font-size:1.1rem">Partner with IRIF to put your brand in front of students, educators and institutions through championships, workshops and innovation programmes, all year round.</p>
+          <ul class="check-list">
+            <li>Title, presenting and championship sponsorships</li>
+            <li>Technology, equipment and prize sponsorships</li>
+            <li>CSR and educational outreach partnerships</li>
+            <li>Media, communication and brand visibility collaborations</li>
+          </ul>
+          <div class="btn-row mt-3">
+            <a class="btn btn-primary" href="sponsors.html#enquire">Become a Sponsor <span class="arrow">↗</span></a>
+            <a class="btn btn-ghost" href="sponsors.html#opportunities">View opportunities</a>
+          </div>
+        </div>
+        <div class="eco reveal">
+          <div><span>Corporate sponsors</span><small>Brand &amp; CSR</small></div>
+          <div class="hot"><span>Tech brands</span><small>Robotics &amp; hardware</small></div>
+          <div><span>EdTech</span><small>Learning platforms</small></div>
+          <div><span>Schools</span><small>Students &amp; teachers</small></div>
+          <div class="core"><span>IRIF.</span><small>The platform</small></div>
+          <div><span>Colleges</span><small>Engineering talent</small></div>
+          <div><span>Media</span><small>Reach &amp; stories</small></div>
+          <div><span>Solution providers</span><small>Industry know-how</small></div>
+          <div class="hot"><span>Event partners</span><small>Championships</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AUDIENCE ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="split top">
+          <div class="reveal">
+            <span class="eyebrow">Who it's for</span>
+            <h2>Built for everyone who <span class="serif">builds the future.</span></h2>
+          </div>
+          <div class="reveal">
+            <p class="muted" style="font-size:1.1rem;margin-bottom:28px">Whether you're a student with a prototype, a teacher starting a robotics club, or an organisation investing in STEM, there's a place for you at IRIF.</p>
+            <div class="pill-cloud">
+              <span class="on">Schools</span><span>Colleges</span><span>Students</span><span>Teachers &amp; Educators</span><span class="on">Robotics Clubs</span><span>Educational Institutions</span><span>Technology Companies</span><span>Innovation Organisations</span><span class="on">Sponsors &amp; Brands</span><span>CSR Partners</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g-3 mt-4">
+          <div class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6-9 6z"/><path d="M7 12.5V17c3 2 7 2 10 0v-4.5"/></svg></div>
+            <h3>For schools &amp; colleges</h3>
+            <p>Bring workshops, labs and championship participation to your campus.</p>
+            <a class="link-arrow mt-2" href="programs.html#institutions">Bring robotics to your institution ↗</a>
+          </div>
+          <div class="card reveal">
+            <div class="icon sapphire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+            <h3>For students</h3>
+            <p>Build real projects, compete every quarter and earn recognition.</p>
+            <a class="link-arrow mt-2" href="championships.html#register">Join the championship ↗</a>
+          </div>
+          <div class="card reveal">
+            <div class="icon ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12l3 3 5-6"/><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/></svg></div>
+            <h3>For organisations</h3>
+            <p>Sponsor, collaborate or provide technology to grow India's innovation ecosystem.</p>
+            <a class="link-arrow mt-2" href="contact.html#collaborate">Collaborate with IRIF ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section bg-paper2">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Questions, <span class="serif">answered.</span></h2>
+        </div>
+        <div class="faq reveal">
+          <details open>
+            <summary>How often is the IRIF Online Robotics Championship held?</summary>
+            <p>Roughly once every three months. Each season has its own event page with registration details, rules, deadlines, sponsors and results.</p>
+          </details>
+          <details>
+            <summary>Who can participate?</summary>
+            <p>Student teams from schools and colleges across India and abroad. Exact eligibility for each season is published on the championship page.</p>
+          </details>
+          <details>
+            <summary>Is participation fully online?</summary>
+            <p>Yes. Registration, project submission and evaluation all happen online, so any institution can take part wherever it is.</p>
+          </details>
+          <details>
+            <summary>How can my organisation sponsor or partner with IRIF?</summary>
+            <p>Visit the Sponsors page to see the opportunities, from title sponsorship to CSR and media partnerships, and send an enquiry. Our team will get back to you.</p>
+          </details>
+          <details>
+            <summary>Can IRIF conduct a workshop at our school or college?</summary>
+            <p>Yes. We run robotics seminars and hands-on workshops for schools and colleges. Send us an institutional enquiry through the Contact page.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <span class="eyebrow">Get involved</span>
+          <h2>Let's build India's robotics <span class="serif" style="color:var(--accent-2)">future together.</span></h2>
+          <p>Choose how you'd like to be part of IRIF.</p>
+          <div class="cta-grid">
+            <a href="sponsors.html#enquire"><b>Become a Sponsor</b><span>↗</span></a>
+            <a href="contact.html#collaborate"><b>Collaborate with IRIF</b><span>↗</span></a>
+            <a href="championships.html#register"><b>Register for the Championship</b><span>↗</span></a>
+            <a href="programs.html#institutions"><b>Bring Robotics to Your Institution</b><span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
