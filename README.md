@@ -6,7 +6,7 @@ Website for the Indian Robotics & Innovation Foundation (IRIF): robotics champio
 
 | Page | Contents |
 |---|---|
-| `index.html` | Video intro, hero, quick links, programmes, championship model, sponsors, FAQ |
+| `index.html` | Dot-matrix intro, hero, quick links, programmes, championship model, sponsors, FAQ |
 | `about.html` | About IRIF, collaborations (CIPL, XRobots, Y Robots), activities, objectives |
 | `championships.html` | Online Robotics Championship: upcoming season, rules, submission, evaluation, dates, results, registration |
 | `programs.html` | Robotics project catalogue, seminars & workshops, labs, events, schools & colleges |
@@ -19,7 +19,7 @@ Website for the Indian Robotics & Innovation Foundation (IRIF): robotics champio
 ```
 assets/
   css/styles.css   all styling
-  js/main.js       shared header/footer, navigation, intro video, interactions
+  js/main.js       shared header/footer, navigation, dot-matrix intro, scroll animations
   img/             IRIF and CIPL logos
   video/           intro video + poster frame
 ```
@@ -30,3 +30,5 @@ The site is static HTML/CSS/JS with no build step. Open `index.html` or serve th
 
 - Forms are front-end only. Connect them to a form service (e.g. Formspree, Google Apps Script) before going live.
 - Contact details on `contact.html` are placeholders.
+- The home intro is a generative dot-matrix globe drawn on a canvas in `assets/js/main.js` (no video file needed). Scroll-controlled animations (progress meter, robot arm, steps, marquee, parallax, footer) live in the same file and switch off for visitors who prefer reduced motion.
+- `assets/video/` is no longer used by the site.

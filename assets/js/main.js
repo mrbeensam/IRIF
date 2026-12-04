@@ -50,6 +50,19 @@ const NAV = [
 const chevron =
   '<svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5l3 3 3-3"/></svg>';
 
+// Sidebar icons, one per top-level menu item (24×24, stroked)
+const NAV_ICONS = {
+  Home: '<path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
+  About: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.2v.6"/>',
+  Championships: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
+  Programmes: '<rect x="5" y="7" width="14" height="11" rx="3"/><circle cx="9.5" cy="12" r="1.2"/><circle cx="14.5" cy="12" r="1.2"/><path d="M12 7V4"/>',
+  Sponsors: '<path d="M12 2.8l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.4l6.2-.9z"/>',
+  Gallery: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>',
+  Contact: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+};
+const navIcon = (label) =>
+  `<svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_ICONS[label] || ""}</svg>`;
+
 function currentPage() {
   const p = location.pathname.split("/").pop();
   return p === "" ? "index.html" : p;
@@ -59,11 +72,11 @@ function renderHeader() {
   const page = currentPage();
   const items = NAV.map((item) => {
     const active = item.href === page ? " active" : "";
-    if (!item.children) return `<li class="${active}"><a href="${item.href}">${item.label}</a></li>`;
+    if (!item.children) return `<li class="${active}"><a href="${item.href}" data-label="${item.label}">${navIcon(item.label)}<span class="nl">${item.label}</span></a></li>`;
     const sub = item.children
       .map((c) => `<a href="${c.href}"><strong>${c.label}</strong><small>${c.desc}</small></a>`)
       .join("");
-    return `<li class="${active}"><a href="${item.href}" aria-haspopup="true">${item.label} ${chevron}</a><div class="dropdown">${sub}</div></li>`;
+    return `<li class="${active}"><a href="${item.href}" aria-haspopup="true">${navIcon(item.label)}<span class="nl">${item.label}</span> ${chevron}</a><div class="dropdown">${sub}</div></li>`;
   }).join("");
 
   const mobile = NAV.map((item) => {
@@ -73,9 +86,12 @@ function renderHeader() {
 
   return `
   <header class="site-header">
+    <button class="side-toggle" type="button" aria-label="Minimise sidebar" aria-expanded="true">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M10 3L5 8l5 5"/></svg>
+    </button>
     <div class="container nav-inner">
       <a class="brand" href="index.html" aria-label="IRIF home">
-        <img class="brand-logo" src="assets/img/irif-mark.png" alt="IRIF" width="96" height="58" />
+        <img class="brand-logo" src="assets/img/irif-mark-ink.png" alt="IRIF" width="96" height="58" />
         <span class="brand-sub">Indian Robotics &amp; Innovation Foundation</span>
       </a>
       <ul class="nav-links">${items}</ul>
@@ -163,28 +179,155 @@ document.addEventListener("DOMContentLoaded", () => {
   if (h) h.outerHTML = renderHeader();
   if (f) f.outerHTML = renderFooter();
 
-  // Intro: background video plays slowly; IRIF logo + name appear right away
+  // Desktop sidebar: minimise / expand, remembered between pages
+  const sideToggle = document.querySelector(".side-toggle");
+  const setSide = (min) => {
+    document.body.classList.toggle("side-min", min);
+    if (!sideToggle) return;
+    sideToggle.setAttribute("aria-expanded", String(!min));
+    sideToggle.setAttribute("aria-label", min ? "Expand sidebar" : "Minimise sidebar");
+  };
+  try { setSide(localStorage.getItem("irif-side-min") === "1"); } catch (e) {}
+  requestAnimationFrame(() => document.body.classList.add("side-ready"));
+  sideToggle?.addEventListener("click", () => {
+    const min = !document.body.classList.contains("side-min");
+    setSide(min);
+    try { localStorage.setItem("irif-side-min", min ? "1" : "0"); } catch (e) {}
+    // let layouts that measure width (pinned programmes scroller) re-measure after the transition
+    setTimeout(() => window.dispatchEvent(new Event("resize")), 320);
+  });
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  // Intro: generative dot-matrix scene (dot globe + orbit ring + wave floor).
+  // The globe assembles from scattered dots, follows the mouse and breaks apart as you scroll.
   const intro = document.querySelector(".intro");
   if (intro) {
-    const iv = intro.querySelector("video");
-    const SPEED = 0.6; // background playback speed (1 = normal)
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (iv) {
-      const slow = () => { iv.defaultPlaybackRate = SPEED; iv.playbackRate = SPEED; };
-      slow();
-      iv.addEventListener("loadedmetadata", slow);
-      iv.addEventListener("play", slow);
+    requestAnimationFrame(() => setTimeout(() => intro.classList.add("revealed"), 120));
+    const stage = intro.querySelector(".dm-stage");
+    const canvas = stage && stage.querySelector(".dm-canvas");
+    if (canvas && canvas.getContext) {
+      const ctx = canvas.getContext("2d");
+      let W = 0, H = 0, dpr = 1, R = 0, cx = 0, cy = 0, pts = [];
+      const RING = 240, FLOOR_ROWS = 22, FLOOR_COLS = 72;
+      const mouse = { x: 0, y: 0, tx: 0, ty: 0, px: -9999, py: -9999 };
+      const start = performance.now();
+      let visible = true;
+
+      const build = () => {
+        const n = W < 700 ? 1000 : 1700;
+        const ga = Math.PI * (3 - Math.sqrt(5));
+        pts = [];
+        for (let i = 0; i < n; i++) {
+          const y = 1 - (i / (n - 1)) * 2, r = Math.sqrt(1 - y * y), th = ga * i;
+          pts.push({
+            x: Math.cos(th) * r, y, z: Math.sin(th) * r,
+            ox: (Math.random() - 0.5) * W * 1.6, oy: (Math.random() - 0.5) * H * 1.6,
+            d: Math.random(), node: Math.random() < 0.03,
+          });
+        }
+      };
+      const resize = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = stage.clientWidth; H = stage.clientHeight;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        R = Math.min(W, H) * (W < 700 ? 0.36 : 0.34);
+        cx = W / 2; cy = H * 0.46;
+        build();
+      };
+
+      const ease = (t) => 1 - Math.pow(1 - t, 3);
+      const draw = (now) => {
+        const s = (now - start) / 1000;
+        const a = reduced ? 1 : ease(clamp((s - 0.15) / 2));          // assemble on load
+        const sp = clamp(window.scrollY / (intro.offsetHeight * 0.8));  // scroll break-apart
+        mouse.x += (mouse.tx - mouse.x) * 0.06; mouse.y += (mouse.ty - mouse.y) * 0.06;
+        const ry = s * 0.16 + mouse.x * 0.9, rx = -0.32 + mouse.y * 0.5;
+        const cY = Math.cos(ry), sY = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx);
+        const band = Math.sin(s * 0.7) * 0.95;
+
+        const buckets = new Map();
+        const dot = (x, y, r, color) => {
+          let p = buckets.get(color);
+          if (!p) { p = new Path2D(); buckets.set(color, p); }
+          if (r < 1.1) p.rect(x - r, y - r, r * 2, r * 2);
+          else { p.moveTo(x + r, y); p.arc(x, y, r, 0, Math.PI * 2); }
+        };
+        const q = (v) => Math.round(clamp(v) * 10) / 10;
+
+        // Wave floor, travelling toward the viewer
+        const amp = 1 - sp * 0.7;
+        for (let r = 0; r < FLOOR_ROWS; r++) {
+          const zz = ((r + (s * 1.4) % 1) / FLOOR_ROWS);
+          const yb = H * 0.7 + Math.pow(zz, 1.7) * H * 0.34;
+          for (let c = 0; c < FLOOR_COLS; c++) {
+            const u = c / (FLOOR_COLS - 1) * 2 - 1;
+            const X = cx + u * W * (0.28 + zz * 0.85);
+            const h = Math.sin(u * 7 + s * 1.3) * Math.cos(zz * 6 - s * 0.9) * (4 + zz * 16) * amp;
+            dot(X, yb - h, 0.45 + zz * 1.3, `rgba(36,64,255,${q((0.12 + zz * 0.6) * a)})`);
+          }
+        }
+
+        // Orbit ring
+        const tilt = 1.2 + mouse.y * 0.2, cT = Math.cos(tilt), sT = Math.sin(tilt);
+        for (let i = 0; i < RING; i++) {
+          const ang = (i / RING) * Math.PI * 2 + s * 0.35;
+          const x = Math.cos(ang) * 1.5, z0 = Math.sin(ang) * 1.5;
+          const y = -z0 * sT, z = z0 * cT;
+          const k = 1 + sp * 1.6;
+          const f = 1 + z * 0.12;
+          const depth = (z / 1.5 + 1) / 2;
+          if (i % 3 === 0) continue; // dashed ring
+          dot(cx + x * R * k * f, cy + y * R * k * f, 0.5 + depth * 1.1,
+              `rgba(36,64,255,${q((0.25 + depth * 0.7) * a * (1 - sp * 0.6))})`);
+        }
+
+        // Dot globe
+        for (const p of pts) {
+          const x1 = p.x * cY + p.z * sY, z1 = -p.x * sY + p.z * cY;
+          const y1 = p.y * cX - z1 * sX, z2 = p.y * sX + z1 * cX;
+          const k = 1 + sp * (0.8 + p.d * 2.8);
+          const f = 1 + z2 * 0.18;
+          let X = cx + x1 * R * k * f, Y = cy + y1 * R * k * f;
+          X = cx + p.ox + (X - cx - p.ox) * a; Y = cy + p.oy + (Y - cy - p.oy) * a;
+          const depth = (z2 + 1) / 2;
+          const dx = X - mouse.px, dy = Y - mouse.py, near = clamp(1 - (dx * dx + dy * dy) / (130 * 130));
+          let rad = 0.45 + depth * 1.5 + near * 1.6;
+          const fade = 1 - sp * 0.85;
+          let color;
+          if (p.node && depth > 0.45) {
+            rad += 0.8 + Math.sin(s * 3 + p.d * 12) * 0.6;
+            color = "#ffd60a";
+          } else if (near > 0.2 || Math.abs(p.y - band) < 0.045) {
+            color = `rgba(36,64,255,${q((0.35 + depth * 0.65) * fade)})`;
+          } else {
+            color = `rgba(15,15,16,${q((0.1 + depth * 0.8) * fade)})`;
+          }
+          dot(X, Y, rad, color);
+        }
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        buckets.forEach((path, color) => { ctx.fillStyle = color; ctx.fill(path); });
+      };
+
+      const loop = (t) => { if (visible) draw(t); requestAnimationFrame(loop); };
+      resize();
+      window.addEventListener("resize", () => { resize(); draw(performance.now()); });
+      intro.addEventListener("pointermove", (e) => {
+        const r = stage.getBoundingClientRect();
+        mouse.px = e.clientX - r.left; mouse.py = e.clientY - r.top;
+        mouse.tx = mouse.px / W - 0.5; mouse.ty = mouse.py / H - 0.5;
+      });
+      intro.addEventListener("pointerleave", () => { mouse.px = mouse.py = -9999; mouse.tx = mouse.ty = 0; });
       if (reduced) {
-        iv.removeAttribute("autoplay");
-        iv.pause();
+        draw(start + 4000);
       } else {
-        // Save battery: pause only while the intro is scrolled out of view
-        new IntersectionObserver(([e]) => {
-          e.isIntersecting ? iv.play().catch(() => {}) : iv.pause();
-        }).observe(iv);
+        new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(intro);
+        requestAnimationFrame(loop);
       }
     }
-    requestAnimationFrame(() => setTimeout(() => intro.classList.add("revealed"), 120));
   }
 
   // Back-to-top button
@@ -236,8 +379,27 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   });
 
+  // Inner pages: "On this page" contents panel in the hero, built from the sub-navigation.
+  // The sub-navigation itself becomes a numbered chapter rail on wide screens (labels on hover).
+  const subnav = document.querySelector(".subnav");
+  const heroBox = document.querySelector(".page-hero .container");
+  if (subnav) {
+    const links = [...subnav.querySelectorAll("a")];
+    links.forEach((a) => (a.dataset.label = a.textContent.trim()));
+    if (heroBox) {
+      const toc = document.createElement("nav");
+      toc.className = "hero-toc";
+      toc.setAttribute("aria-label", "On this page");
+      toc.innerHTML =
+        `<h5><span>On this page</span><span>${String(links.length).padStart(2, "0")}</span></h5><ol>` +
+        links.map((a) => `<li><a href="${a.getAttribute("href")}">${a.innerHTML}</a></li>`).join("") +
+        "</ol>";
+      heroBox.appendChild(toc);
+    }
+  }
+
   // Sub-navigation active state
-  const subLinks = document.querySelectorAll(".subnav a");
+  const subLinks = document.querySelectorAll(".subnav a, .hero-toc a");
   if (subLinks.length) {
     const sections = [...subLinks].map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
     const spy = new IntersectionObserver(
@@ -296,4 +458,164 @@ document.addEventListener("DOMContentLoaded", () => {
       form.reset();
     });
   });
+
+  // ================= Scroll-controlled animations =================
+  const vh = () => window.innerHeight;
+  // 0 → element top at `from` of the viewport, 1 → element top at `to`
+  const progress = (el, from = 1, to = 0) => clamp((from * vh() - el.getBoundingClientRect().top) / ((from - to) * vh()));
+
+  // Stagger reveal of siblings inside grids
+  document.querySelectorAll(".grid, .qf-grid, .steps, .rows, .podium, .partner-bento, .init-bento").forEach((g) => {
+    [...g.children].filter((c) => c.classList.contains("reveal")).forEach((c, i) => {
+      c.style.transitionDelay = Math.min(i, 5) * 80 + "ms";
+    });
+  });
+
+  // 1. Dotted reading-progress meter
+  const meter = document.createElement("div");
+  meter.className = "scroll-meter";
+  meter.setAttribute("aria-hidden", "true");
+  meter.innerHTML = "<i></i>";
+  document.body.appendChild(meter);
+
+  // 2. Number count-up + dot-type "decode" when items come into view
+  const GLYPHS = "01#%*+=<>/\\";
+  const scramble = (el, dur = 900) => {
+    const final = el.textContent;
+    if (reduced || !final.trim()) return;
+    const t0 = performance.now();
+    const step = (t) => {
+      const p = clamp((t - t0) / dur);
+      const fixed = Math.floor(p * final.length);
+      el.textContent = [...final].map((ch, i) =>
+        i < fixed || ch === " " ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join("");
+      if (p < 1) requestAnimationFrame(step); else el.textContent = final;
+    };
+    requestAnimationFrame(step);
+  };
+  const countUp = (el) => {
+    const m = el.textContent.match(/^(\D*)(\d+)(.*)$/);
+    if (!m || reduced) return m ? null : scramble(el, 1100);
+    const [, pre, num, post] = m, target = +num, t0 = performance.now();
+    const step = (t) => {
+      const p = clamp((t - t0) / 1300);
+      el.textContent = pre + Math.round(target * (1 - Math.pow(1 - p, 3))) + post;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const onceIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      onceIO.unobserve(e.target);
+      e.target.matches(".stat b") ? countUp(e.target) : scramble(e.target);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll(".stat b, .serif").forEach((el) => onceIO.observe(el));
+
+  // 3. Scroll-linked targets
+  const arm = document.querySelector(".robot-hud");
+  const joints = arm ? ["j1", "j2", "j3", "f1", "f2"].map((c) => arm.querySelector("." + c)) : [];
+  const armState = [0, 0, 0, 0, 0];
+  if (arm && !reduced) arm.classList.add("scroll-driven");
+
+  const stepGroups = [...document.querySelectorAll(".steps")];
+  if (!reduced) stepGroups.forEach((g) => g.classList.add("scroll-driven"));
+
+  const marquees = [...document.querySelectorAll(".marquee")].map((m) => ({ m, x: 0 }));
+  if (!reduced) marquees.forEach(({ m }) => m.classList.add("js"));
+
+  // Programmes: vertical scroll drives a sideways track (pinned section)
+  const hs = document.querySelector(".hscroll");
+  const hsTrack = hs && hs.querySelector(".hs-track");
+  let hsOver = 0;
+  const hsSetup = () => {
+    if (!hs || !hsTrack) return;
+    const on = !reduced && window.innerWidth >= 900;
+    hs.classList.toggle("on", on);
+    hsTrack.style.transform = "";
+    if (!on) { hs.style.height = ""; hsOver = 0; return; }
+    const view = hs.querySelector(".hs-sticky").clientWidth;
+    hsOver = Math.max(0, hsTrack.offsetWidth - view);
+    hs.style.height = vh() + hsOver + "px";
+  };
+  hsSetup();
+  window.addEventListener("resize", hsSetup);
+  if (document.fonts) document.fonts.ready.then(hsSetup);
+
+  const pageHero = document.querySelector(".page-hero");
+  const heroBg = document.querySelector(".hero .hero-bg");
+
+  const word = document.querySelector(".footer-word");
+  let letters = [];
+  if (word) {
+    word.innerHTML = [...word.textContent].map((c) => `<span>${c}</span>`).join("");
+    letters = [...word.children];
+  }
+
+  let lastY = window.scrollY, vel = 0, dir = 1;
+  const frame = () => {
+    const y = window.scrollY;
+    const dy = y - lastY; lastY = y;
+    if (dy) dir = dy > 0 ? 1 : -1;
+    vel += (Math.abs(dy) - vel) * 0.1;
+
+    const max = document.documentElement.scrollHeight - vh();
+    meter.style.setProperty("--p", max > 0 ? (y / max).toFixed(4) : 0);
+
+    if (!reduced) {
+      // Robot arm follows the scroll through the hero
+      if (arm) {
+        const r = arm.getBoundingClientRect();
+        const p = clamp((vh() - r.top) / (vh() + r.height));
+        const w = Math.sin(p * Math.PI * 3);
+        const target = [-16 + p * 30, 22 - p * 52, -22 + p * 56, -Math.abs(w) * 18, Math.abs(w) * 18];
+        joints.forEach((j, i) => {
+          armState[i] += (target[i] - armState[i]) * 0.12;
+          if (j) j.style.transform = `rotate(${armState[i].toFixed(2)}deg)`;
+        });
+      }
+
+      // Steps light up one by one, connectors fill
+      stepGroups.forEach((g) => {
+        const p = progress(g, 0.9, 0.35);
+        const kids = g.children, n = kids.length;
+        [...kids].forEach((k, i) => {
+          const local = clamp(p * n - i);
+          k.style.setProperty("--f", local.toFixed(3));
+          k.classList.toggle("lit", p * n > i + 0.05);
+        });
+      });
+
+      // Marquee: speed follows scroll velocity and direction
+      marquees.forEach((o) => {
+        const track = o.m.querySelector(".marquee-track");
+        const w = track ? track.offsetWidth : 0;
+        if (!w) return;
+        o.x -= (0.6 + Math.min(vel, 60) * 0.35) * dir;
+        o.x = ((o.x % w) - w) % w;
+        const skew = clamp(vel * dir * 0.15, -8, 8);
+        o.m.querySelectorAll(".marquee-track").forEach((t) => {
+          t.style.transform = `translate3d(${o.x}px,0,0) skewX(${-skew}deg)`;
+        });
+      });
+
+      if (hsOver) {
+        const p = clamp(-hs.getBoundingClientRect().top / hsOver);
+        hsTrack.style.transform = `translate3d(${(-p * hsOver).toFixed(1)}px,0,0)`;
+      }
+
+      // Parallax
+      if (pageHero) pageHero.style.setProperty("--sy", (y * 0.35).toFixed(1));
+      if (heroBg) heroBg.style.transform = `translate3d(0, ${(clamp(y / 3000) * 160).toFixed(1)}px, 0)`;
+
+      // Footer letters rise into place
+      if (letters.length) {
+        const p = y >= max - 2 ? 1 : progress(word, 1, 0.75);
+        letters.forEach((l, i) => l.style.setProperty("--l", clamp(p * 1.6 - i * 0.18).toFixed(3)));
+      }
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
 });
