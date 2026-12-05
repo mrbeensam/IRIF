@@ -12,26 +12,31 @@
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
+  <div class="bulletin"><a class="hero-badge" href="championships.html#upcoming">
+            <span class="pill">New</span>
+            <span class="live-dot"></span>
+            Online Robotics Championship, registrations opening soon →
+          </a></div>
   <div id="site-header"></div>
 
   <main>
-    <!-- ================= INTRO: DOT-MATRIX GLOBE → LOGO ================= -->
-    <section class="intro" aria-label="Indian Robotics &amp; Innovation Foundation">
-      <div class="intro-media" aria-hidden="true">
-        <div class="dm-stage"><canvas class="dm-canvas"></canvas></div>
-        <div class="intro-shade"></div>
-        <div class="intro-dim"></div>
+    <section class="cover">
+      <div class="cover-film" aria-hidden="true">
+        <video muted autoplay playsinline preload="auto">
+          <source src="assets/video/hero.mp4" type="video/mp4" />
+        </video>
       </div>
-      <span class="hud-corner tl"></span><span class="hud-corner tr"></span><span class="hud-corner bl"></span><span class="hud-corner br"></span>
-      <span class="hud-label hl-tl">IRIF · RX-01</span>
-      <span class="hud-label hl-tr"><i class="led"></i>LIVE</span>
-
-      <div class="intro-reveal">
-        <img class="intro-mark" src="assets/img/irif-mark-ink.png" alt="IRIF" />
-        <h1 class="intro-name">Indian Robotics <span>&amp;</span> Innovation Foundation</h1>
-        <p class="intro-tag">Hands-on learning <i>/</i> Practical engineering</p>
+      <div class="container cover-grid">
+        <div class="cover-copy">
+          <p class="intro-tag">Hands-on learning <i>/</i> Practical engineering</p>
+          <h1 class="intro-name"><span class="sr-only">Indian Robotics &amp; Innovation Foundation: </span>Build it. Code it. <span>Compete.</span></h1>
+          <p class="intro-lede">India's platform for student robotics championships and hands-on programmes in schools and colleges.</p>
+          <div class="btn-row">
+            <a class="btn btn-accent" href="championships.html#register">Register for the Championship <span class="arrow">↗</span></a>
+            <a class="btn btn-ghost" href="sponsors.html">Become a Sponsor</a>
+          </div>
+        </div>
       </div>
-
     </section>
 
     <!-- ================= HERO ================= -->
@@ -39,11 +44,7 @@
       <div class="hero-bg"></div>
       <div class="container bento">
         <div class="b-cell b-title">
-          <a class="hero-badge" href="championships.html#upcoming">
-            <span class="pill">New</span>
-            <span class="live-dot"></span>
-            Online Robotics Championship, registrations opening soon →
-          </a>
+
           <p class="hero-kicker">Hands-on learning <span>/</span> Practical engineering</p>
           <h2 class="hero-title">Learn by building. <span class="serif">Grow</span> through innovation.</h2>
         </div>
@@ -57,31 +58,31 @@
           <span class="hud-scan"></span>
           <svg class="robot-arm" viewBox="0 0 400 400" fill="none">
             <defs>
-              <pattern id="hudgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="rgba(15,15,16,0.06)" stroke-width="1"/></pattern>
+              <pattern id="hudgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern>
             </defs>
             <rect width="400" height="400" fill="url(#hudgrid)"/>
-            <circle cx="200" cy="200" r="150" stroke="rgba(36,64,255,0.25)" stroke-dasharray="4 8"/>
-            <circle cx="200" cy="200" r="110" stroke="rgba(15,15,16,0.1)"/>
-            <path d="M40 364H360" stroke="rgba(15,15,16,0.35)"/>
-            <rect x="130" y="338" width="140" height="26" rx="4" fill="#e8e5dd" stroke="#2440ff" stroke-width="2.5"/>
-            <rect x="168" y="306" width="64" height="34" rx="4" fill="#fbfaf7" stroke="#2440ff" stroke-width="2.5"/>
-            <circle cx="150" cy="351" r="3" fill="#ffd60a"/><circle cx="250" cy="351" r="3" fill="#2440ff"/>
+            <circle cx="200" cy="200" r="150" stroke="rgba(169,147,230,0.3)" stroke-dasharray="4 8"/>
+            <circle cx="200" cy="200" r="110" stroke="rgba(255,255,255,0.1)"/>
+            <path d="M40 364H360" stroke="rgba(255,255,255,0.3)"/>
+            <rect x="130" y="338" width="140" height="26" rx="4" fill="#0e0c16" stroke="var(--iris)" stroke-width="2.5"/>
+            <rect x="168" y="306" width="64" height="34" rx="4" fill="#15121f" stroke="var(--iris)" stroke-width="2.5"/>
+            <circle cx="150" cy="351" r="3" fill="var(--iris)"/><circle cx="250" cy="351" r="3" fill="var(--iris)"/>
             <g class="j1">
-              <rect x="185" y="168" width="30" height="134" rx="10" fill="#fbfaf7" stroke="#2440ff" stroke-width="2.5"/>
-              <path d="M193 190V280" stroke="rgba(15,15,16,0.25)" stroke-width="2" stroke-dasharray="3 6"/>
-              <circle cx="200" cy="300" r="22" fill="#0f0f10" stroke="#2440ff" stroke-width="2.5"/>
-              <circle cx="200" cy="300" r="7" fill="#ffd60a"/>
+              <rect x="185" y="168" width="30" height="134" rx="10" fill="#15121f" stroke="var(--iris)" stroke-width="2.5"/>
+              <path d="M193 190V280" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="3 6"/>
+              <circle cx="200" cy="300" r="22" fill="#030205" stroke="var(--iris)" stroke-width="2.5"/>
+              <circle cx="200" cy="300" r="7" fill="var(--iris)"/>
               <g class="j2">
-                <rect x="200" y="157" width="112" height="26" rx="10" fill="#fbfaf7" stroke="#2440ff" stroke-width="2.5"/>
-                <path d="M222 165H292" stroke="rgba(15,15,16,0.25)" stroke-width="2" stroke-dasharray="3 6"/>
-                <circle cx="200" cy="170" r="18" fill="#0f0f10" stroke="#2440ff" stroke-width="2.5"/>
-                <circle cx="200" cy="170" r="6" fill="#ffd60a"/>
+                <rect x="200" y="157" width="112" height="26" rx="10" fill="#15121f" stroke="var(--iris)" stroke-width="2.5"/>
+                <path d="M222 165H292" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="3 6"/>
+                <circle cx="200" cy="170" r="18" fill="#030205" stroke="var(--iris)" stroke-width="2.5"/>
+                <circle cx="200" cy="170" r="6" fill="var(--iris)"/>
                 <g class="j3">
-                  <rect x="318" y="157" width="16" height="26" rx="3" fill="#fbfaf7" stroke="#2440ff" stroke-width="2.5"/>
-                  <path class="f1" d="M333 160L356 150L360 157L338 167Z" fill="#0f0f10" stroke="#2440ff" stroke-width="2.2" stroke-linejoin="round"/>
-                  <path class="f2" d="M333 180L356 190L360 183L338 173Z" fill="#0f0f10" stroke="#2440ff" stroke-width="2.2" stroke-linejoin="round"/>
-                  <circle cx="312" cy="170" r="13" fill="#0f0f10" stroke="#2440ff" stroke-width="2.5"/>
-                  <circle cx="312" cy="170" r="4" fill="#2440ff"/>
+                  <rect x="318" y="157" width="16" height="26" rx="3" fill="#15121f" stroke="var(--iris)" stroke-width="2.5"/>
+                  <path class="f1" d="M333 160L356 150L360 157L338 167Z" fill="#030205" stroke="var(--iris)" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path class="f2" d="M333 180L356 190L360 183L338 173Z" fill="#030205" stroke="var(--iris)" stroke-width="2.2" stroke-linejoin="round"/>
+                  <circle cx="312" cy="170" r="13" fill="#030205" stroke="var(--iris)" stroke-width="2.5"/>
+                  <circle cx="312" cy="170" r="4" fill="var(--iris)"/>
                 </g>
               </g>
             </g>
@@ -99,11 +100,8 @@
             <a class="level" href="programs.html#projects">Advanced</a>
           </div>
         </div>
-        <div class="b-cell b-cta">
-          <div class="btn-row">
-            <a class="btn btn-accent" href="championships.html#register">Register for the Championship <span class="arrow">↗</span></a>
-            <a class="btn btn-ghost" href="sponsors.html">Become a Sponsor</a>
-          </div>
+        <div class="b-cell b-cta"><img class="intro-mark" src="assets/img/irif-mark.png" alt="IRIF" />
+
           <div class="collab-line">
             <span>In collaboration with</span>
             <img src="assets/img/cipl-logo.png" alt="CIPL, Chougle Innovations Private Limited" />
