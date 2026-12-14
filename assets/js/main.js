@@ -412,8 +412,14 @@ document.addEventListener("DOMContentLoaded", () => {
         t.setAttribute("aria-selected", on);
         t.tabIndex = on ? 0 : -1;
       });
+    // After switching level, bring the section's top back into view if the reader had scrolled past it,
+    // so the new level starts at its heading instead of part-way down. Uses the page's scroll-padding-top.
+    const toTop = () => {
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (group.getBoundingClientRect().top < pad - 1) group.scrollIntoView({ block: "start" });
+    };
     tabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => sync(tab));
+      tab.addEventListener("click", () => { sync(tab); toTop(); });
       tab.addEventListener("keydown", (e) => {
         const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
         let next = null;
