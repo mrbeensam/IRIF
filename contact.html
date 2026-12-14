@@ -8,19 +8,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@400..900&family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="assets/img/irif-mark-ink.png" />
+  <!-- Tab icon: follows the system light/dark theme (see assets/js/main.js, "Favicon"). Bump ?v= to bust caches. -->
+  <link rel="icon" href="assets/img/favicon/favicon.ico?v=2" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-light.png?v=2" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-dark.png?v=2" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/img/favicon/favicon.svg?v=2" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <div id="site-header"></div>
 
   <main>
-    <section class="page-hero">
+    <section class="page-hero illustrated-hero">
       <div class="hero-bg"></div>
       <div class="container">
-        <div class="crumbs"><a href="index.html">Home</a> / Contact IRIF</div>
-        <h1>Let's build <span class="serif">something</span> together.</h1>
-        <p class="lede">Whether you're a school, a college, a technology company or a brand, we'd love to hear from you.</p>
+        <div class="hero-copy">
+          <div class="crumbs"><a href="index.html">Home</a> / Contact IRIF</div>
+          <h1>Let's build <span class="serif">something</span> together.</h1>
+          <p class="lede">Whether you're a school, a college, a technology company or a brand, we'd love to hear from you.</p>
+        </div>
+        <img class="hero-art" src="assets/img/phone.webp" alt="" />
       </div>
     </section>
 

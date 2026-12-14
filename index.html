@@ -8,7 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@400..900&family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="assets/img/irif-mark-ink.png" />
+  <!-- Tab icon: follows the system light/dark theme (see assets/js/main.js, "Favicon"). Bump ?v= to bust caches. -->
+  <link rel="icon" href="assets/img/favicon/favicon.ico?v=2" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-light.png?v=2" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-dark.png?v=2" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/img/favicon/favicon.svg?v=2" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
@@ -23,9 +27,10 @@
         <div class="intro-dim"></div>
       </div>
       <span class="hud-corner tl"></span><span class="hud-corner tr"></span><span class="hud-corner bl"></span><span class="hud-corner br"></span>
-      <span class="hud-label hl-tl">IRIF · RX-01</span>
+      <span class="hud-label hl-tl">IRIF / INNOVATION LAB</span>
       <span class="hud-label hl-tr"><i class="led"></i>LIVE</span>
 
+      <img class="intro-arm" src="assets/img/innovation-arm.webp" alt="" />
       <div class="intro-reveal">
         <img class="intro-mark" src="assets/img/irif-mark-ink.png" alt="IRIF" />
         <h1 class="intro-name">Indian Robotics <span>&amp;</span> Innovation Foundation</h1>
@@ -48,44 +53,14 @@
           <h2 class="hero-title">Learn by building. <span class="serif">Grow</span> through innovation.</h2>
         </div>
         <div class="b-cell b-robot">
-          <div class="robot-hud" aria-hidden="true">
-          <span class="hud-corner tl"></span><span class="hud-corner tr"></span><span class="hud-corner bl"></span><span class="hud-corner br"></span>
-          <span class="hud-label hl-tl">IRIF · RX-02</span>
-          <span class="hud-label hl-tr"><i class="led"></i>SYS ONLINE</span>
-          <span class="hud-label hl-bl">AXIS 01–03 · ACTIVE</span>
-          <span class="hud-label hl-br">SEASON 01 · LOADING</span>
-          <span class="hud-scan"></span>
-          <svg class="robot-arm" viewBox="0 0 400 400" fill="none">
-            <defs>
-              <pattern id="hudgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="rgba(15,15,16,0.06)" stroke-width="1"/></pattern>
-            </defs>
-            <rect width="400" height="400" fill="url(#hudgrid)"/>
-            <circle cx="200" cy="200" r="150" stroke="rgba(36,64,255,0.25)" stroke-dasharray="4 8"/>
-            <circle cx="200" cy="200" r="110" stroke="rgba(15,15,16,0.1)"/>
-            <path d="M40 364H360" stroke="rgba(15,15,16,0.35)"/>
-            <rect x="130" y="338" width="140" height="26" rx="4" fill="#e8e5dd" stroke="#2440ff" stroke-width="2.5"/>
-            <rect x="168" y="306" width="64" height="34" rx="4" fill="#fbfaf7" stroke="#2440ff" stroke-width="2.5"/>
-            <circle cx="150" cy="351" r="3" fill="#ffd60a"/><circle cx="250" cy="351" r="3" fill="#2440ff"/>
-            <g class="j1">
-              <rect x="185" y="168" width="30" height="134" rx="10" fill="#fbfaf7" stroke="#2440ff" stroke-width="2.5"/>
-              <path d="M193 190V280" stroke="rgba(15,15,16,0.25)" stroke-width="2" stroke-dasharray="3 6"/>
-              <circle cx="200" cy="300" r="22" fill="#0f0f10" stroke="#2440ff" stroke-width="2.5"/>
-              <circle cx="200" cy="300" r="7" fill="#ffd60a"/>
-              <g class="j2">
-                <rect x="200" y="157" width="112" height="26" rx="10" fill="#fbfaf7" stroke="#2440ff" stroke-width="2.5"/>
-                <path d="M222 165H292" stroke="rgba(15,15,16,0.25)" stroke-width="2" stroke-dasharray="3 6"/>
-                <circle cx="200" cy="170" r="18" fill="#0f0f10" stroke="#2440ff" stroke-width="2.5"/>
-                <circle cx="200" cy="170" r="6" fill="#ffd60a"/>
-                <g class="j3">
-                  <rect x="318" y="157" width="16" height="26" rx="3" fill="#fbfaf7" stroke="#2440ff" stroke-width="2.5"/>
-                  <path class="f1" d="M333 160L356 150L360 157L338 167Z" fill="#0f0f10" stroke="#2440ff" stroke-width="2.2" stroke-linejoin="round"/>
-                  <path class="f2" d="M333 180L356 190L360 183L338 173Z" fill="#0f0f10" stroke="#2440ff" stroke-width="2.2" stroke-linejoin="round"/>
-                  <circle cx="312" cy="170" r="13" fill="#0f0f10" stroke="#2440ff" stroke-width="2.5"/>
-                  <circle cx="312" cy="170" r="4" fill="#2440ff"/>
-                </g>
-              </g>
-            </g>
-          </svg>
+          <div class="hero-collage">
+            <figure class="hc hc-1"><img src="assets/img/student.webp" alt="Student assembling a robot car" /><figcaption><span class="no">01</span>Student build</figcaption></figure>
+            <figure class="hc hc-2"><img src="assets/img/drone.webp" alt="Drone" /><figcaption><span class="no">02</span>Drone</figcaption></figure>
+            <figure class="hc hc-3"><img src="assets/img/kit.webp" alt="Robotics kit" /><figcaption><span class="no">03</span>Robotics kit</figcaption></figure>
+            <figure class="hc hc-4"><img src="assets/img/beginner-parking.webp" alt="Smart parking project" /><figcaption><span class="no">04</span>Smart parking</figcaption></figure>
+            <figure class="hc hc-5"><img src="assets/img/beginner-plant-watering.webp" alt="Plant watering project" /><figcaption><span class="no">05</span>Plant watering</figcaption></figure>
+            <figure class="hc hc-6"><img src="assets/img/beginner-home-automation.webp" alt="Home automation project" /><figcaption><span class="no">06</span>Home automation</figcaption></figure>
+            <figure class="hc hc-7"><img src="assets/img/beginner-street-light.webp" alt="Smart street light project" /><figcaption><span class="no">07</span>Smart street light</figcaption></figure>
           </div>
         </div>
         <div class="b-cell b-lede">
@@ -100,10 +75,6 @@
           </div>
         </div>
         <div class="b-cell b-cta">
-          <div class="btn-row">
-            <a class="btn btn-accent" href="championships.html#register">Register for the Championship <span class="arrow">↗</span></a>
-            <a class="btn btn-ghost" href="sponsors.html">Become a Sponsor</a>
-          </div>
           <div class="collab-line">
             <span>In collaboration with</span>
             <img src="assets/img/cipl-logo.png" alt="CIPL, Chougle Innovations Private Limited" />
@@ -174,7 +145,7 @@
     <section class="section-sm">
       <div class="container">
         <div class="flex-between mb-2">
-          <h2 class="reveal" style="max-width:640px">You won't build <span class="serif accent">alone.</span></h2>
+          <h2 class="reveal" style="max-width:640px">You won't build <span class="serif accent" data-scramble-ms="1100">alone.</span></h2>
           <p class="muted reveal" style="max-width:420px">A continuous platform where students, institutions and industry come together around real robotics work.</p>
         </div>
         <div class="stats reveal">
@@ -401,6 +372,17 @@
   </main>
 
   <div id="site-footer"></div>
+  <nav class="home-action-bar" aria-label="Registration and sponsorship" hidden>
+    <ul class="home-action-details">
+      <li>School and college teams compete online each quarter.</li>
+      <li>Sponsors can fund prizes or provide robotics equipment.</li>
+    </ul>
+    <div class="home-action-links">
+      <a class="btn btn-accent" href="championships.html#register">Register for the Championship <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="btn btn-ghost" href="sponsors.html">Become a Sponsor</a>
+    </div>
+  </nav>
   <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/arm3d.min.js"></script>
 </body>
 </html>

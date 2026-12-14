@@ -24,12 +24,12 @@ const NAV = [
       { label: "Results & Certificates", desc: "Winners and highlights", href: "championships.html#results" },
     ],
   },
+  { label: "Robotics Projects", href: "programs.html#projects" },
+  { label: "Seminars & Workshops", href: "programs.html#workshops" },
   {
     label: "Programmes",
     href: "programs.html",
     children: [
-      { label: "Robotics Projects", desc: "Beginner to advanced builds", href: "programs.html#projects" },
-      { label: "Seminars & Workshops", desc: "Hands-on sessions on campus", href: "programs.html#workshops" },
       { label: "Upcoming Events", desc: "What's next on the calendar", href: "programs.html#events" },
       { label: "Schools & Colleges", desc: "Bring robotics to your institution", href: "programs.html#institutions" },
     ],
@@ -55,7 +55,9 @@ const NAV_ICONS = {
   Home: '<path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
   About: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.2v.6"/>',
   Championships: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
-  Programmes: '<rect x="5" y="7" width="14" height="11" rx="3"/><circle cx="9.5" cy="12" r="1.2"/><circle cx="14.5" cy="12" r="1.2"/><path d="M12 7V4"/>',
+  "Robotics Projects": '<rect x="5" y="7" width="14" height="11" rx="3"/><circle cx="9.5" cy="12" r="1.2"/><circle cx="14.5" cy="12" r="1.2"/><path d="M12 7V4"/>',
+  "Seminars & Workshops": '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4m-4 1 4-2 4 2M7 12l3-3 3 2 4-4"/>',
+  Programmes: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
   Sponsors: '<path d="M12 2.8l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.4l6.2-.9z"/>',
   Gallery: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>',
   Contact: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
@@ -68,8 +70,14 @@ function currentPage() {
   return p === "" ? "index.html" : p;
 }
 
-function renderHeader() {
+function activeNavHref() {
   const page = currentPage();
+  const section = page + location.hash;
+  return NAV.some(item => item.href === section) ? section : page;
+}
+
+function renderHeader() {
+  const page = activeNavHref();
   const items = NAV.map((item) => {
     const active = item.href === page ? " active" : "";
     if (!item.children) return `<li class="${active}"><a href="${item.href}" data-label="${item.label}">${navIcon(item.label)}<span class="nl">${item.label}</span></a></li>`;
@@ -177,6 +185,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const h = document.getElementById("site-header");
   const f = document.getElementById("site-footer");
   if (h) h.outerHTML = renderHeader();
+  window.addEventListener("hashchange", () => {
+    const active = activeNavHref();
+    document.querySelectorAll(".nav-links > li > a").forEach(link => {
+      link.parentElement.classList.toggle("active", link.getAttribute("href") === active);
+    });
+  });
   if (f) f.outerHTML = renderFooter();
 
   // Desktop sidebar: minimise / expand, remembered between pages
@@ -210,7 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (canvas && canvas.getContext) {
       const ctx = canvas.getContext("2d");
       let W = 0, H = 0, dpr = 1, R = 0, cx = 0, cy = 0, pts = [];
-      const RING = 240, FLOOR_ROWS = 22, FLOOR_COLS = 72;
+      const FLOOR_ROWS = 22, FLOOR_COLS = 100;
       const mouse = { x: 0, y: 0, tx: 0, ty: 0, px: -9999, py: -9999 };
       const start = performance.now();
       let visible = true;
@@ -224,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
           pts.push({
             x: Math.cos(th) * r, y, z: Math.sin(th) * r,
             ox: (Math.random() - 0.5) * W * 1.6, oy: (Math.random() - 0.5) * H * 1.6,
-            d: Math.random(), node: Math.random() < 0.03,
+            d: Math.random(),
           });
         }
       };
@@ -232,8 +246,19 @@ document.addEventListener("DOMContentLoaded", () => {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         W = stage.clientWidth; H = stage.clientHeight;
         canvas.width = W * dpr; canvas.height = H * dpr;
-        R = Math.min(W, H) * (W < 700 ? 0.36 : 0.34);
-        cx = W / 2; cy = H * 0.46;
+        // Scale the illustration and globe as one scene, including sidebar resizes.
+        const compact = W < 640;
+        const unit = Math.min(W / 580, H / 285);
+        R = compact ? Math.min(W * 0.29, H * 0.24) : 98 * unit;
+        cx = W * (compact ? 0.65 : 0.51);
+        cy = H * (compact ? 0.37 : 0.44);
+        const armWidth = compact ? W * 0.38 : 192 * unit;
+        intro.style.setProperty("--scene-x", cx + "px");
+        intro.style.setProperty("--scene-y", cy + "px");
+        intro.style.setProperty("--radius", R + "px");
+        intro.style.setProperty("--arm-width", armWidth + "px");
+        intro.style.setProperty("--arm-left", (cx - R * 0.90 - armWidth) + "px");
+        intro.style.setProperty("--arm-top", (cy - armWidth * 0.46) + "px");
         build();
       };
 
@@ -245,7 +270,6 @@ document.addEventListener("DOMContentLoaded", () => {
         mouse.x += (mouse.tx - mouse.x) * 0.06; mouse.y += (mouse.ty - mouse.y) * 0.06;
         const ry = s * 0.16 + mouse.x * 0.9, rx = -0.32 + mouse.y * 0.5;
         const cY = Math.cos(ry), sY = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx);
-        const band = Math.sin(s * 0.7) * 0.95;
 
         const buckets = new Map();
         const dot = (x, y, r, color) => {
@@ -256,31 +280,18 @@ document.addEventListener("DOMContentLoaded", () => {
         };
         const q = (v) => Math.round(clamp(v) * 10) / 10;
 
-        // Wave floor, travelling toward the viewer
-        const amp = 1 - sp * 0.7;
-        for (let r = 0; r < FLOOR_ROWS; r++) {
-          const zz = ((r + (s * 1.4) % 1) / FLOOR_ROWS);
-          const yb = H * 0.7 + Math.pow(zz, 1.7) * H * 0.34;
-          for (let c = 0; c < FLOOR_COLS; c++) {
-            const u = c / (FLOOR_COLS - 1) * 2 - 1;
-            const X = cx + u * W * (0.28 + zz * 0.85);
-            const h = Math.sin(u * 7 + s * 1.3) * Math.cos(zz * 6 - s * 0.9) * (4 + zz * 16) * amp;
-            dot(X, yb - h, 0.45 + zz * 1.3, `rgba(36,64,255,${q((0.12 + zz * 0.6) * a)})`);
+        // A fine wire mesh gathers height toward the right edge of the frame.
+        const wave = new Path2D();
+        for (let row = 0; row < FLOOR_ROWS; row++) {
+          const v = row / (FLOOR_ROWS - 1);
+          for (let col = 0; col < FLOOR_COLS; col++) {
+            const u = col / (FLOOR_COLS - 1);
+            const x = W * (0.33 + 0.76 * u + v * 0.035);
+            const ridge = Math.sin(u * 12 - v * 2.4 + s * 0.22);
+            const y = H * (0.92 - u * 0.10 + v * 0.042 - ridge * u * 0.10);
+            if (col === 0) wave.moveTo(x, y);
+            else wave.lineTo(x, y);
           }
-        }
-
-        // Orbit ring
-        const tilt = 1.2 + mouse.y * 0.2, cT = Math.cos(tilt), sT = Math.sin(tilt);
-        for (let i = 0; i < RING; i++) {
-          const ang = (i / RING) * Math.PI * 2 + s * 0.35;
-          const x = Math.cos(ang) * 1.5, z0 = Math.sin(ang) * 1.5;
-          const y = -z0 * sT, z = z0 * cT;
-          const k = 1 + sp * 1.6;
-          const f = 1 + z * 0.12;
-          const depth = (z / 1.5 + 1) / 2;
-          if (i % 3 === 0) continue; // dashed ring
-          dot(cx + x * R * k * f, cy + y * R * k * f, 0.5 + depth * 1.1,
-              `rgba(36,64,255,${q((0.25 + depth * 0.7) * a * (1 - sp * 0.6))})`);
         }
 
         // Dot globe
@@ -293,28 +304,23 @@ document.addEventListener("DOMContentLoaded", () => {
           X = cx + p.ox + (X - cx - p.ox) * a; Y = cy + p.oy + (Y - cy - p.oy) * a;
           const depth = (z2 + 1) / 2;
           const dx = X - mouse.px, dy = Y - mouse.py, near = clamp(1 - (dx * dx + dy * dy) / (130 * 130));
-          let rad = 0.45 + depth * 1.5 + near * 1.6;
-          const fade = 1 - sp * 0.85;
-          let color;
-          if (p.node && depth > 0.45) {
-            rad += 0.8 + Math.sin(s * 3 + p.d * 12) * 0.6;
-            color = "#ffd60a";
-          } else if (near > 0.2 || Math.abs(p.y - band) < 0.045) {
-            color = `rgba(36,64,255,${q((0.35 + depth * 0.65) * fade)})`;
-          } else {
-            color = `rgba(15,15,16,${q((0.1 + depth * 0.8) * fade)})`;
-          }
-          dot(X, Y, rad, color);
+          const rad = (0.44 + depth * 0.68 + near * 0.45) * Math.max(0.85, R / 190);
+          const fade = (0.20 + depth * 0.46) * (1 - sp * 0.85);
+          dot(X, Y, rad, `rgba(40,40,42,${q(fade)})`);
         }
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
+        ctx.strokeStyle = "rgba(40,40,42,0.19)";
+        ctx.lineWidth = Math.max(0.5, W / 1900);
+        ctx.stroke(wave);
         buckets.forEach((path, color) => { ctx.fillStyle = color; ctx.fill(path); });
+
       };
 
       const loop = (t) => { if (visible) draw(t); requestAnimationFrame(loop); };
       resize();
-      window.addEventListener("resize", () => { resize(); draw(performance.now()); });
+      new ResizeObserver(() => { resize(); draw(performance.now()); }).observe(stage);
       intro.addEventListener("pointermove", (e) => {
         const r = stage.getBoundingClientRect();
         mouse.px = e.clientX - r.left; mouse.py = e.clientY - r.top;
@@ -341,7 +347,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Sticky header border + back-to-top visibility
   const header = document.querySelector(".site-header");
+  const actionBar = document.querySelector(".home-action-bar");
+  const homeHero = document.querySelector("#hero .bento");
+  const syncActionBar = () => {
+    if (actionBar && homeHero) actionBar.hidden = homeHero.getBoundingClientRect().top >= window.innerHeight;
+  };
+  if (actionBar && homeHero) {
+    const heroObserver = new ResizeObserver(syncActionBar);
+    heroObserver.observe(homeHero);
+    window.addEventListener("resize", syncActionBar);
+    const introSection = document.querySelector(".intro");
+    if (introSection) heroObserver.observe(introSection);
+    new ResizeObserver(() => {
+      toTop.style.bottom = actionBar.hidden ? "" : (actionBar.offsetHeight + 12) + "px";
+    }).observe(actionBar);
+  }
   const onScroll = () => {
+    syncActionBar();
     header && header.classList.toggle("scrolled", window.scrollY > 8);
     toTop.classList.toggle("show", window.scrollY > 700);
   };
@@ -378,6 +400,49 @@ document.addEventListener("DOMContentLoaded", () => {
       })
     );
   });
+
+  // Project levels (programmes page): ARIA state and keyboard support on top of the tabs above.
+  // Arrow keys move between levels (both directions, since the list is vertical on desktop and
+  // horizontal on mobile), Home / End jump to the ends; only the selected level is in the tab order.
+  document.querySelectorAll("[data-tabs].levels").forEach((group) => {
+    const tabs = [...group.querySelectorAll('[role="tab"]')];
+    const sync = (current) =>
+      tabs.forEach((t) => {
+        const on = t === current;
+        t.setAttribute("aria-selected", on);
+        t.tabIndex = on ? 0 : -1;
+      });
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => sync(tab));
+      tab.addEventListener("keydown", (e) => {
+        const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        let next = null;
+        if (step) next = tabs[(i + step + tabs.length) % tabs.length];
+        else if (e.key === "Home") next = tabs[0];
+        else if (e.key === "End") next = tabs[tabs.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        next.focus();
+        next.click();
+      });
+    });
+  });
+
+  // Favicon: favicon.svg picks the black or white IRIF mark with prefers-color-scheme (the system
+  // theme, not the site's). Browsers only evaluate that when the icon loads, so when the system theme
+  // changes while the page is open, re-request it under a new URL and the tab updates without a reload.
+  // The PNG fallbacks (Safari) switch through their own media="(prefers-color-scheme: …)" attributes.
+  const schemeMQ = window.matchMedia("(prefers-color-scheme: dark)");
+  let svgIcon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+  if (svgIcon && schemeMQ.addEventListener) {
+    const base = svgIcon.getAttribute("href");
+    schemeMQ.addEventListener("change", () => {
+      const fresh = svgIcon.cloneNode();
+      fresh.setAttribute("href", `${base}${base.includes("?") ? "&" : "?"}scheme=${schemeMQ.matches ? "dark" : "light"}`);
+      svgIcon.replaceWith(fresh);
+      svgIcon = fresh;
+    });
+  }
 
   // Inner pages: "On this page" contents panel in the hero, built from the sub-navigation.
   // The sub-navigation itself becomes a numbered chapter rail on wide screens (labels on hover).
@@ -508,17 +573,13 @@ document.addEventListener("DOMContentLoaded", () => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       onceIO.unobserve(e.target);
-      e.target.matches(".stat b") ? countUp(e.target) : scramble(e.target);
+      // a word can set its own formation time with data-scramble-ms="…" (default 900 ms)
+      e.target.matches(".stat b") ? countUp(e.target) : scramble(e.target, +e.target.dataset.scrambleMs || undefined);
     });
   }, { threshold: 0.6 });
   document.querySelectorAll(".stat b, .serif").forEach((el) => onceIO.observe(el));
 
   // 3. Scroll-linked targets
-  const arm = document.querySelector(".robot-hud");
-  const joints = arm ? ["j1", "j2", "j3", "f1", "f2"].map((c) => arm.querySelector("." + c)) : [];
-  const armState = [0, 0, 0, 0, 0];
-  if (arm && !reduced) arm.classList.add("scroll-driven");
-
   const stepGroups = [...document.querySelectorAll(".steps")];
   if (!reduced) stepGroups.forEach((g) => g.classList.add("scroll-driven"));
 
@@ -564,18 +625,6 @@ document.addEventListener("DOMContentLoaded", () => {
     meter.style.setProperty("--p", max > 0 ? (y / max).toFixed(4) : 0);
 
     if (!reduced) {
-      // Robot arm follows the scroll through the hero
-      if (arm) {
-        const r = arm.getBoundingClientRect();
-        const p = clamp((vh() - r.top) / (vh() + r.height));
-        const w = Math.sin(p * Math.PI * 3);
-        const target = [-16 + p * 30, 22 - p * 52, -22 + p * 56, -Math.abs(w) * 18, Math.abs(w) * 18];
-        joints.forEach((j, i) => {
-          armState[i] += (target[i] - armState[i]) * 0.12;
-          if (j) j.style.transform = `rotate(${armState[i].toFixed(2)}deg)`;
-        });
-      }
-
       // Steps light up one by one, connectors fill
       stepGroups.forEach((g) => {
         const p = progress(g, 0.9, 0.35);
