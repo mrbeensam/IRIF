@@ -99,7 +99,7 @@ function renderHeader() {
     </button>
     <div class="container nav-inner">
       <a class="brand" href="index.html" aria-label="IRIF home">
-        <img class="brand-logo" src="assets/img/irif-mark-ink.png" alt="IRIF" width="96" height="58" />
+        <img class="brand-logo" src="assets/img/irif-mark-ink.webp" alt="IRIF" width="96" height="58" />
         <span class="brand-sub">Indian Robotics &amp; Innovation Foundation</span>
       </a>
       <ul class="nav-links">${items}</ul>
@@ -125,7 +125,7 @@ function renderFooter() {
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <img class="footer-logo" src="assets/img/irif-logo.png" alt="IRIF, Indian Robotics &amp; Innovation Foundation" />
+          <img class="footer-logo" src="assets/img/irif-logo.webp" alt="IRIF, Indian Robotics &amp; Innovation Foundation" decoding="async" loading="lazy" />
           <p>Indian Robotics &amp; Innovation Foundation: a collaborative platform connecting education, technology, innovation, brands and student opportunity.</p>
           <a class="btn btn-accent sm" href="sponsors.html#enquire">Partner with us <span class="arrow">↗</span></a>
         </div>
